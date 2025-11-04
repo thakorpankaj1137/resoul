@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div th:replace="layouts/header :: header"></div>
+	<div class="container p-3">
+		<form class="row" method="post">
+			<div class="form-group">
+				<label>Name</label>
+				<input type="text" class="form-control" name="depName">
+			</div>
+			<p th:text="${errorMessage}" class="text-danger"></p>
+			<div class="form-group">
+				<button class="btn btn-primary" type="submit">Create</button>
+			</div>	
+		</form>
+	</div>
+	<div th:replace="layouts/footer :: footer"></div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+</head>
+<body>
+    <div th:replace="layouts/header :: header"></div>  <!-- Assuming you have a layout file -->
+
+    <div class="container p-3">
+        <h2>Create Account</h2>
+        <form class="row" th:action="@{/home}" method="post" th:object="${user}">
+            <!-- Name Field -->
+            <div class="form-group col-md-6">
+                <label for="usrName">Name</label>
+                <input type="text" th:field="*{usrName}" class="form-control" id="usrName" placeholder="Enter your name">
+                <span th:if="${#fields.hasErrors('usrName')}" th:errors="*{usrName}" class="text-danger"></span>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group col-md-6">
+                <label for="usrEmail">Email</label>
+                <input type="email" th:field="*{usrEmail}" class="form-control" id="usrEmail" placeholder="Enter your email">
+                <span th:if="${#fields.hasErrors('usrEmail')}" th:errors="*{usrEmail}" class="text-danger"></span>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group col-md-6">
+                <label for="usrPassword">Password</label>
+                <input type="password" th:field="*{usrPassword}" class="form-control" id="usrPassword" placeholder="Enter your password">
+                <span th:if="${#fields.hasErrors('usrPassword')}" th:errors="*{usrPassword}" class="text-danger"></span>
+            </div>
+            <p th:text="${errorMessage}" class="text-danger"></p>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary mt-2">Create Account</button>
+        </form>
+    </div>
+
+    <div th:replace="layouts/footer :: footer"></div>  <!-- Assuming you have a footer layout file -->
+</body>
+</html>

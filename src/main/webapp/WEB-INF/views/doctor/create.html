@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div th:replace="layouts/header :: header"></div>
+	<div class="container p-3">
+		<form class="row" method="post">
+		<div class="form-group">
+				<label>Department</label>
+				<select name="depId" class="form-control">
+					<option th:each="dep : ${departments}" th:value="${dep.depId}" th:text="${dep.depName}"></option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Name</label>
+				<input type="text" class="form-control" name="drName">
+			</div>
+			<div class="form-group">
+				<label>Contact</label>
+				<input type="text" class="form-control" name="drContact">
+			</div>
+			<div class="form-group">
+				<label>Qualification</label>
+				<input type="text" class="form-control" name="drQualification">
+			</div>
+			<div class="form-group">
+				<label>New Case Fees</label>
+				<input type="text" class="form-control" name="drNewFees">
+			</div>
+			<div class="form-group">
+				<label>Old Case Fees</label>
+				<input type="text" class="form-control" name="drOldFees">
+			</div>
+			<div class="form-group">
+				<label>Time</label>
+				<input type="text" class="form-control" name="drTime">
+			</div>
+			
+			<p th:text="${errorMessage}" class="text-danger"></p>
+			<div class="form-group">
+				<button class="btn btn-primary" type="submit">Create</button>
+			</div>	
+		</form>
+	</div>
+	<div th:replace="layouts/footer :: footer"></div>
+</body>
+</html>

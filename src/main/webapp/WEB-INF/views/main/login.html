@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+</head>
+<body>
+    <div th:replace="layouts/header :: header"></div>  <!-- Assuming you have a layout file -->
+
+    <div class="container p-3">
+        <h2>Create Account</h2>
+        <form class="row" th:action="@{/loginpost}" method="post">
+            <!-- Name Field -->         
+
+            <!-- Email Field -->
+            <div class="form-group col-md-6">
+                <label for="usrEmail">Email</label>
+                <input type="email" name="email" class="form-control" id="usrEmail" placeholder="Enter your email">
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group col-md-6">
+                <label for="usrPassword">Password</label>
+                <input type="password" name="password" class="form-control" id="usrPassword" placeholder="Enter your password">
+                
+            </div>
+            <p th:text="${errMsg}" class="text-danger"></p>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary mt-2">Login</button>
+        </form>
+    </div>
+
+    <div th:replace="layouts/footer :: footer"></div>  <!-- Assuming you have a footer layout file -->
+</body>
+</html>

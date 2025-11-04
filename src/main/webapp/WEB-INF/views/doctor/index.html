@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div th:replace="layouts/header :: header"></div>
+	<div class="container p-3">
+		<a href="/resoul/doctor/create" class="btn btn-primary">Add Doctor</a>
+		<table class="table table-bordered">
+			<tr>
+				<th>Name</th>
+				<th>Department</th>
+				<th>Contact</th>
+				<th>Qualification</th>
+				<th>New Fees</th>
+				<th>Old Fees</th>
+				<th>Time</th>
+				<th>Status</th>
+				<th>Action</th>
+			</tr>
+			<tr th:each="dep : ${data}">
+				<td th:text="${dep.drName}"></td>
+				<td th:text="${dep.depId}"></td>
+				<td th:text="${dep.drContact}"></td>
+				<td th:text="${dep.drQualification}"></td>
+				<td th:text="${dep.drNewFees}"></td>
+				<td th:text="${dep.drOldFees}"></td>
+				<td th:text="${dep.drTime}"></td>
+				<td th:text="${dep.drStatus}"></td>
+				<td><a th:href="${'/resoul/doctor/edit/' + dep.depId}"
+					class="btn btn-sm btn-info me-2">Edit</a> <!-- <a 
+					onclick="return confirm('Are you sure to delete this record?');"
+					th:href="${'/resoul/department/delete/' + dep.depId}" class="btn btn-sm btn-danger">Delete</a>-->
+					<button type="button" th:attr="onclick=|deleteData('${dep.drId}')|" class="btn btn-danger" data-bs-toggle="modal"
+						data-bs-target="#exampleModal">Delete</button></td>
+			</tr>
+		</table>
+	</div>
+	<!-- Button trigger modal -->
+
+
+	<!-- Modal -->
+	<div class="modal fade" id="exampleModal" tabindex="-1"
+		aria-labelledby="exampleModalLabel" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h1 class="modal-title fs-5" id="exampleModalLabel">Modal
+						title</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+						aria-label="Close"></button>
+				</div>
+				<div class="modal-body">...</div>
+				<div class="modal-footer">
+				
+					<button type="button" class="btn btn-secondary"
+						data-bs-dismiss="modal">Close</button>
+					<a  id="dlt" class="btn btn-primary">Delete</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div th:replace="layouts/footer :: footer"></div>
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+	<script>
+	function deleteData(id){
+		var deleteUrl = "/resoul/doctor/delete/"+id;
+		$("#dlt").attr('href',deleteUrl);
+	}
+			
+	</script>
+</body>
+</html>
